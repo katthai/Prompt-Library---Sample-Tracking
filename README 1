@@ -1,0 +1,21 @@
+# 📂 Section 01 — Order Intake & T&A Setup
+
+This section covers the **start of the order tracking workflow**: converting a buyer PO into a structured intake record, building the T&A (Time & Action) calendar, and confirming milestone dates with the factory.
+
+## Prompts in this section
+
+| ID | Prompt | Purpose |
+|----|--------|---------|
+| [P01](P01-po-intake-structurer.md) | Buyer PO → Order Intake Structurer | Extracts PO number, style, quantity, ex-factory date from a raw PO/order confirmation |
+| [P02](P02-tna-calendar-generator.md) | T&A Calendar Milestone Generator | Builds a backward-scheduled milestone calendar from the ex-factory date |
+| [P03](P03-milestone-confirmation-drafter.md) | Milestone Confirmation Request Drafter | Drafts the factory-facing email requesting milestone date confirmation |
+
+## Chain
+
+```
+Buyer PO / order confirmation → [P01] → Structured intake → [P02] → T&A calendar → [P03] → Confirmation email → Factory
+```
+
+## Next section
+
+→ [02-milestone-tracking](../02-milestone-tracking/README.md)
