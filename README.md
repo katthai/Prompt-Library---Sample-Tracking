@@ -122,5 +122,4 @@ All prompt versions are saved in this repository. See individual prompt files fo
 ## 📖 References
 
 - Anthropic (2025). *Prompt Engineering Overview.* docs.claude.com
-- Luthra, S. et al. (2020). *Chapter 6 — Cost of Quality.* (course text, La Trobe BUS4005 context)
 - MIT Sloan (2025). *Prompt Engineering is So 2024 — Try These Prompt Templates Instead.*
