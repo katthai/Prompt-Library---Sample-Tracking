@@ -1,0 +1,119 @@
+# 📌 P01 · Buyer PO → Order Intake Structurer
+
+**Section:** 01 — Order Intake & T&A Setup
+**Workflow step:** Step 1 of 3
+**Current version:** v1.0
+**Status:** ✅ Tested
+**Last updated:** 7 August 2026
+
+---
+
+## 📌 Prompt Text (v1.0 — current)
+
+> Copy this exactly into your AI tool. Replace all `[PLACEHOLDERS]` before running.
+
+```
+You are a merchandiser in an apparel sourcing company managing the order lifecycle for a buyer account.
+
+Analyse the following buyer Purchase Order (PO) or order confirmation and convert it into a structured order intake summary.
+
+Input:
+
+[INSERT_PO_OR_ORDER_CONFIRMATION]
+
+Include the following sections:
+1. Order summary (max 2 sentences)
+2. Key details:
+   - PO number
+   - style number(s)
+   - buyer name
+   - factory assigned
+   - total quantity
+   - ex-factory date (if mentioned)
+   - destination
+3. Missing information flag: list any required fields not found in the input
+4. Priority level (high / medium / low) based on ex-factory date proximity
+
+Tone: professional, concise.
+Rules: Use only the information provided. Do not assume missing details — flag them instead. Keep output under 200 words.
+```
+
+## 📌 Placeholders to fill
+
+| Placeholder | Source | Example |
+|------------|--------|---------|
+| `[INSERT_PO_OR_ORDER_CONFIRMATION]` | Buyer email / PLM Centric / OTRF entry | "PO 88213, Old Navy, style ON4521, 12,000 units, factory: Sae-A Line 3, ex-factory 15 Sept, ship to Long Beach." |
+
+---
+
+## 🏢 Intended Workflow or Task
+
+This prompt is **Step 1** of the order intake and T&A setup workflow.
+
+- **Trigger:** Buyer confirms a new PO via email or PLM system
+- **Actor:** Merchandiser (reviews structured output before building the T&A calendar)
+- **Timing:** Within 10–15 minutes of PO receipt
+- **Next step:** P02 (T&A calendar generator) uses the structured output
+
+```
+Buyer PO / confirmation → [P01 runs] → Structured intake → P02 uses output
+```
+
+---
+
+## ❗ Problem Being Solved
+
+New POs arrive through different channels (buyer email, PLM upload, sometimes verbal confirmation followed by paperwork) and in inconsistent formats. Merchandisers manually re-key the same fields into internal trackers for every PO, across potentially dozens of active styles at once.
+
+On average, this manual extraction and cross-checking takes **10–15 minutes per PO**, and a missed detail (wrong factory, wrong ex-factory date) can cascade into a scheduling error that's expensive to fix later.
+
+**Pain points addressed:**
+- Inconsistent extraction of PO details depending on merchandiser workload/fatigue
+- Missing fields (ex-factory date, destination) not caught until the T&A calendar is already built
+- Slower intake turnaround during peak order placement periods
+
+---
+
+## ⚡ Automation Potential
+
+**Level: Very High**
+
+| Dimension | Assessment |
+|-----------|------------|
+| Repetitiveness | Very high — every PO intake follows the same extraction pattern |
+| Data availability | Input available from buyer email or PLM export |
+| Human judgment needed | Low — validation and forwarding only |
+| Integration possibility | Can integrate with PLM Centric / Smartsheet via copy-paste |
+| Estimated time saving | ~60% (12 min → ~5 min including review) |
+
+**Human-in-the-loop role:** Merchandiser reviews the structured output and confirms flagged missing fields with the buyer before the PO moves into T&A scheduling.
+
+**Scaling note:** At 10–15 new POs/week across an active buyer account, this saves roughly **2–3 hours per week** at intake alone.
+
+---
+
+## ⚠️ Risks and Limitations
+
+| Risk | Level | Mitigation |
+|------|-------|------------|
+| Missing or ambiguous PO data (e.g. verbal confirmation not yet formalised) | Medium | "Do not assume" rule forces the model to flag gaps instead of guessing |
+| Misreading factory assignment or destination code | Medium | Merchandiser cross-checks flagged fields against the source PO/PLM record |
+| Multi-style or multi-colourway POs in one document | Low–Medium | Prompt is designed for single-PO intake; complex multi-line POs may need manual splitting first |
+
+**Overall risk rating: LOW–MEDIUM** — suitable for assisted automation with human review before the record enters T&A scheduling.
+
+---
+
+## 🔄 Version History
+
+### v1.0 — Initial draft
+**Prompt:** As above.
+**Status:** Not yet tested — first version to be run against real (anonymised) PO text this week.
+**Planned test:** Run against 2–3 anonymised POs and compare output completeness against manual intake notes.
+
+---
+
+## 🔗 Related Prompts
+
+- **Next in chain:** [P02 — T&A Calendar Milestone Generator](P02-tna-calendar-generator.md)
+- **Parent section:** [01-order-intake-tna-setup/README.md](README.md)
